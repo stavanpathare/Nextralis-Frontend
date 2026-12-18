@@ -34,6 +34,18 @@ class Dashboard {
    * Setup event listeners
    */
   setupEventListeners() {
+    window.addEventListener('nextralis:api-cache-update', (event) => {
+      const { endpoint, data } = event.detail || {};
+      const path = endpoint?.split('?')[0];
+      if (path === CONFIG.ENDPOINTS.GET_USER_STATS) {
+        this.displayStats(data?.data || { totalResumes: 0, totalInterviews: 0, averageScore: 0 });
+      } else if (path === CONFIG.ENDPOINTS.GET_RESUME_HISTORY) {
+        this.displayResumeHistory(data?.data || []);
+      } else if (path === CONFIG.ENDPOINTS.GET_INTERVIEW_HISTORY) {
+        this.displayInterviewHistory(data?.data || []);
+      }
+    });
+    
     // Quick action buttons
     const btnAnalyzeResume = document.getElementById('btn-analyze-resume');
     const btnStartInterview = document.getElementById('btn-start-interview');
@@ -147,43 +159,24 @@ class Dashboard {
       }
 
       // Load user stats
-      let stats = { totalResumes: 0, totalInterviews: 0, averageScore: 0 };
-      try {
-        const endpoint = CONFIG.ENDPOINTS.GET_USER_STATS;
-        const statsResponse = await api.getUserStats();
-        console.log('[Dashboard API]', endpoint, statsResponse);
-        stats = statsResponse?.data || stats;
-      } catch (error) {
-        console.error('[Dashboard API Error]', CONFIG.ENDPOINTS.GET_USER_STATS, error);
-        console.warn('Could not load dashboard stats; using defaults.', error);
-      }
-      this.displayStats(stats);
+      const [statsResponse, resumeResponse, interviewResponse] = await Promise.all([
+        api.getUserStats(),
+        api.getResumeHistory({ limit: 5 }),
+        api.getInterviewHistory({ limit: 5 }),
+      ]);
+      const stats = statsResponse?.data || { totalResumes: 0, totalInterviews: 0, averageScore: 0 };
+      const resumeHistory = resumeResponse?.data || [];
+      const interviewHistory = interviewResponse?.data || [];
       await this.loadSubscriptionSummary();
 
       // Load resume history
-      let resumeHistory = [];
-      try {
-        const endpoint = CONFIG.ENDPOINTS.GET_RESUME_HISTORY;
-        const resumeResponse = await api.getResumeHistory();
-        console.log('[Dashboard API]', endpoint, resumeResponse);
-        resumeHistory = resumeResponse?.data || [];
-      } catch (error) {
-        console.error('[Dashboard API Error]', CONFIG.ENDPOINTS.GET_RESUME_HISTORY, error);
-        console.warn('Could not load resume history; using empty list.', error);
-      }
-      this.displayResumeHistory(resumeHistory);
+      if (statsResponse?.error) console.error('[Dashboard API Error]', CONFIG.ENDPOINTS.GET_USER_STATS, statsResponse.error);
+      if (resumeResponse?.error) console.error('[Dashboard API Error]', CONFIG.ENDPOINTS.GET_RESUME_HISTORY, resumeResponse.error);
+      if (interviewResponse?.error) console.error('[Dashboard API Error]', CONFIG.ENDPOINTS.GET_INTERVIEW_HISTORY, interviewResponse.error);
 
       // Load interview history
-      let interviewHistory = [];
-      try {
-        const endpoint = CONFIG.ENDPOINTS.GET_INTERVIEW_HISTORY;
-        const interviewResponse = await api.getInterviewHistory();
-        console.log('[Dashboard API]', endpoint, interviewResponse);
-        interviewHistory = interviewResponse?.data || [];
-      } catch (error) {
-        console.error('[Dashboard API Error]', CONFIG.ENDPOINTS.GET_INTERVIEW_HISTORY, error);
-        console.warn('Could not load interview history; using empty list.', error);
-      }
+      this.displayStats(stats);
+      this.displayResumeHistory(resumeHistory);
       this.displayInterviewHistory(interviewHistory);
 
       UIHelper.hideLoading();
@@ -247,16 +240,19 @@ class Dashboard {
     const resumeCountElement = document.querySelector('[data-stat="resume-count"]');
     if (resumeCountElement) {
       resumeCountElement.textContent = stats.totalResumes || 0;
+      resumeCountElement.classList.remove('dashboard-skeleton');
     }
 
     const interviewCountElement = document.querySelector('[data-stat="interview-count"]');
     if (interviewCountElement) {
       interviewCountElement.textContent = stats.totalInterviews || 0;
+      interviewCountElement.classList.remove('dashboard-skeleton');
     }
 
     const averageScoreElement = document.querySelector('[data-stat="average-score"]');
     if (averageScoreElement) {
       averageScoreElement.textContent = Math.round(stats.averageScore || 0);
+      averageScoreElement.classList.remove('dashboard-skeleton');
     }
   }
 

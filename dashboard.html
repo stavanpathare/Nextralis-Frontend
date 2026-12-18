@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="css/responsive.css" />
 <link rel="stylesheet" href="css/subscription.css" />
     <link rel="stylesheet" href="css/premium.css" />
-    <script src="js/theme.js"></script>
+    <script src="js/theme.js?v=2"></script>
     <link rel="stylesheet" href="css/theme.css" />
   </head>
   <body>
@@ -96,7 +96,7 @@
             <div class="stats-icon">📄</div>
             <div class="stats-content">
               <div class="stats-label">Resumes Analyzed</div>
-              <div class="stats-value" data-stat="resume-count">0</div>
+              <div class="stats-value dashboard-skeleton" data-stat="resume-count">0</div>
               <div class="stats-change">+2 this month</div>
             </div>
           </div>
@@ -105,7 +105,7 @@
             <div class="stats-icon">🎤</div>
             <div class="stats-content">
               <div class="stats-label">Interviews Completed</div>
-              <div class="stats-value" data-stat="interview-count">0</div>
+              <div class="stats-value dashboard-skeleton" data-stat="interview-count">0</div>
               <div class="stats-change">+1 this month</div>
             </div>
           </div>
@@ -114,7 +114,7 @@
             <div class="stats-icon">⭐</div>
             <div class="stats-content">
               <div class="stats-label">Average Score</div>
-              <div class="stats-value" data-stat="average-score">0</div>
+              <div class="stats-value dashboard-skeleton" data-stat="average-score">0</div>
               <div class="stats-change positive">↑ 5% from last month</div>
             </div>
           </div>
@@ -162,7 +162,7 @@
             </thead>
             <tbody>
               <tr>
-                <td colspan="5" class="text-center py-4">No resumes yet. Upload your first resume to get started.</td>
+                <td colspan="5" class="text-center py-4"><span class="dashboard-skeleton dashboard-skeleton-row" aria-label="Loading resume history"></span></td>
               </tr>
             </tbody>
           </table>
@@ -186,7 +186,7 @@
             </thead>
             <tbody>
               <tr>
-                <td colspan="5" class="text-center py-4">No interviews yet. Start your first interview practice.</td>
+                <td colspan="5" class="text-center py-4"><span class="dashboard-skeleton dashboard-skeleton-row" aria-label="Loading interview history"></span></td>
               </tr>
             </tbody>
           </table>
@@ -200,11 +200,11 @@
       <p><a href="contact.html">Contact Us</a> · <a href="refund-policy.html">Refund Policy</a></p>
     </footer>
 
-    <script src="js/dashboard.js"></script>
-    <script src="js/config.js"></script>
-    <script src="js/api.js"></script>
-    <script src="js/auth.js"></script>
-    <script src="js/session-manager.js"></script>
-    <script src="js/main.js"></script>
+    <script defer src="js/config.js?v=2"></script>
+    <script defer src="js/api.js?v=2"></script>
+    <script defer src="js/auth.js?v=2"></script>
+    <script defer src="js/session-manager.js?v=2"></script>
+    <script defer src="js/main.js?v=2"></script>
+    <script defer src="js/dashboard.js?v=2"></script>
   </body>
 </html>

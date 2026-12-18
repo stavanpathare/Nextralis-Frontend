@@ -128,6 +128,7 @@ class SessionManager {
   handleUnauthorized() {
     if (this.loggingOut) return;
     this.loggingOut = true;
+    if (typeof api !== 'undefined' && api?.clearCache) api.clearCache();
     this.persistLogoutEvent('Your session has expired. Please log in again.');
     this.stop();
   }
@@ -174,6 +175,7 @@ class SessionManager {
   }
 
   redirectToLogin(message) {
+    if (typeof api !== 'undefined' && api?.clearCache) api.clearCache();
     sessionStorage.setItem('auth_logout_message', message);
     if (!window.location.pathname.endsWith('login.html')) window.location.href = 'login.html';
   }

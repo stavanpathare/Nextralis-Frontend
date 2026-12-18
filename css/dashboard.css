@@ -4,6 +4,31 @@
 
 /* Main Layout */
 
+.dashboard-skeleton {
+  color: transparent !important;
+  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background-size: 200% 100%;
+  animation: dashboard-skeleton-pulse 1.4s ease-in-out infinite;
+  border-radius: 4px;
+}
+
+.dashboard-skeleton-row {
+  display: inline-block;
+  width: min(240px, 70%);
+  height: 1em;
+  vertical-align: middle;
+}
+
+@keyframes dashboard-skeleton-pulse {
+  to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-skeleton {
+    animation: none;
+  }
+}
+
 .dashboard-layout {
   display: flex;
   width: 100%;
