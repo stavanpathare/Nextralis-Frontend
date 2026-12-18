@@ -254,7 +254,7 @@ class ResumeAnalyzer {
       const historyPanel = document.getElementById('resume-history-list');
       if (!historyPanel) return;
 
-      const response = await api.getResumeHistory();
+      const response = await api.getResumeHistory({ limit: 4 });
       const history =
         response.data ||
         response.resumes ||

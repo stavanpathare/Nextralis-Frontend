@@ -232,6 +232,7 @@ class AuthManager {
    */
   async logout({ callServer = true } = {}) {
     console.log('[auth] logout: clearing auth state');
+    if (typeof api !== 'undefined' && api?.clearCache) api.clearCache();
     if (callServer) {
       try {
         await api.logout();
@@ -240,6 +241,7 @@ class AuthManager {
       }
     }
     api.setToken(null);
+    if (typeof api !== 'undefined' && api?.clearCache) api.clearCache();
     this.user = null;
     this.token = null;
     try {
