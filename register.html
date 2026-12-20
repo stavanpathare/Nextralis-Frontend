@@ -7,30 +7,57 @@
     <!-- Favicon -->
 <link rel="icon" type="image/png" href="/Icons/register.png">
     <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/auth.css" />
     <link rel="stylesheet" href="css/responsive.css" />
     <link rel="stylesheet" href="css/premium.css" />
     <script src="js/theme.js"></script>
     <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/auth.css" />
   </head>
-  <body>
+  <body class="auth-page">
     <div class="auth-container">
-      <div class="auth-card">
+      <main class="auth-layout">
+        <aside class="auth-promo" aria-label="About Nextralis">
+          <a class="auth-promo-brand" href="index.html" aria-label="Nextralis home">
+            <span class="auth-brand-mark" aria-hidden="true">N</span>
+            <span>Nextralis</span>
+          </a>
+          <div class="auth-promo-content">
+            <span class="auth-eyebrow"><span aria-hidden="true"></span> Your next chapter starts here</span>
+            <h2>Make room for <span>what’s next.</span></h2>
+            <p>Turn preparation into confidence with practice built around your next big move.</p>
+            <ul class="auth-benefits">
+              <li><span aria-hidden="true">✓</span> Practice with realistic AI interviews</li>
+              <li><span aria-hidden="true">✓</span> Get feedback tailored to your goals</li>
+              <li><span aria-hidden="true">✓</span> Track your progress as you improve</li>
+            </ul>
+          </div>
+          <div class="auth-promo-note">
+            <span class="auth-note-icon" aria-hidden="true">✦</span>
+            <p><strong>Every great answer starts with practice.</strong><br />Take the first step toward your next opportunity.</p>
+          </div>
+          <span class="auth-promo-orb auth-promo-orb-one" aria-hidden="true"></span>
+          <span class="auth-promo-orb auth-promo-orb-two" aria-hidden="true"></span>
+        </aside>
+
+        <section class="auth-card" aria-labelledby="auth-title">
         <div class="auth-header">
-                    <a href="index.html"><h1>Nextralis</h1></a>
-          <p>Start your journey to acing interviews</p>
+          <div>
+            <span class="auth-kicker">GET STARTED</span>
+            <h1 id="auth-title">Create your account</h1>
+            <p>Your next opportunity is closer than you think.</p>
+          </div>
         </div>
 
         <form class="auth-form" id="register-form">
           <!-- Error Message -->
-          <div id="error-message" class="error-message hidden"></div>
+          <div id="error-message" class="error-message hidden" role="alert" aria-live="polite"></div>
 
           <!-- Success Message -->
-          <div id="success-message" class="success-message hidden"></div>
+          <div id="success-message" class="success-message hidden" role="status" aria-live="polite"></div>
 
           <!-- Name -->
           <div class="form-group">
-            <label class="form-label">Full Name 👤 </label>
+            <label class="form-label" for="name">Full name</label>
             <div class="form-input-wrapper">
               <input
                 type="text"
@@ -38,30 +65,29 @@
                 name="name"
                 placeholder="Enter your full name"
                 required
+                autocomplete="name"
               />
-              <!-- <span class="form-input-icon">👤</span> -->
             </div>
           </div>
 
           <!-- Email -->
           <div class="form-group">
-            <label class="form-label">Email ✉️</label>
+            <label class="form-label" for="email">Email address</label>
             <div class="form-input-wrapper">
               <input
                 type="email"
                 id="email"
                 name="email"
-                placeholder="Enter your email"
+                placeholder="you@example.com"
                 required
                 autocomplete="email"
               />
-              <!-- <span class="form-input-icon">✉️</span> -->
             </div>
           </div>
 
           <!-- Password -->
           <div class="form-group">
-            <label class="form-label">Password 🔐</label>
+            <label class="form-label" for="password">Password</label>
             <div class="form-input-wrapper">
               <input
                 type="password"
@@ -70,16 +96,17 @@
                 placeholder="Create a strong password"
                 required
                 autocomplete="new-password"
+                aria-describedby="password-hint password-strength-text"
               />
-              <!-- <span class="form-input-icon">🔐</span> -->
             </div>
+            <p class="auth-field-hint" id="password-hint">Use at least 8 characters with a mix of letters, numbers, and symbols.</p>
             <div class="password-strength" id="password-strength"></div>
             <div class="password-strength-text" id="password-strength-text"></div>
           </div>
 
           <!-- Confirm Password -->
           <div class="form-group">
-            <label class="form-label">Confirm Password ✓</label>
+            <label class="form-label" for="confirm-password">Confirm password</label>
             <div class="form-input-wrapper">
               <input
                 type="password"
@@ -89,7 +116,6 @@
                 required
                 autocomplete="new-password"
               />
-              <!-- <span class="form-input-icon">✓</span> -->
             </div>
           </div>
 
@@ -97,23 +123,24 @@
           <div class="form-group">
             <div class="checkbox-wrapper">
               <input type="checkbox" id="terms" name="terms" required />
-              <label for="terms">I confirm that I am 18 years of age or older and agree to the <a href="terms-of-service.html" target="_blank">Terms of Service</a> and <a href="privacy-policy.html" target="_blank">Privacy Policy</a></label required>
+              <label for="terms">I confirm that I am 18 years of age or older and agree to the <a href="terms-of-service.html" target="_blank" rel="noopener noreferrer">Terms of Service</a> and <a href="privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</label>
             </div>
           </div>
 
           <!-- Submit Button -->
-          <button type="submit" class="btn btn-primary auth-submit" id="btn-register">Create Account</button>
+          <button type="submit" class="btn btn-primary auth-submit" id="btn-register">Create account <span aria-hidden="true">→</span></button>
 
           <!-- Auth Links -->
           <div class="auth-links">
-            <p>Already have an account? <a href="login.html">Sign in here</a></p>
+            <p>Already have an account? <a href="login.html">Sign in</a></p>
           </div>
         </form>
-      </div>
+        </section>
+      </main>
     </div>
 
     <footer>
-      <p>&copy; 2026 Created by <a href="http://stavanlabs.is-a.dev" class="stavan-labs" target="_blank">Stavan Labs</a>. All rights reserved.</p>
+      <p>&copy; 2026 Created by <a href="http://stavanlabs.is-a.dev" class="stavan-labs" target="_blank" rel="noopener noreferrer">Stavan Labs</a>. All rights reserved.</p>
       <p><a href="contact.html">Contact Us</a> · <a href="refund-policy.html">Refund Policy</a></p>
     </footer>
 
