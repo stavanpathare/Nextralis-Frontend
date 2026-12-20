@@ -7,46 +7,72 @@
     <!-- Favicon -->
 <link rel="icon" type="image/png" href="/Icons/login.png">
     <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/auth.css" />
     <link rel="stylesheet" href="css/responsive.css" />
     <link rel="stylesheet" href="css/premium.css" />
     <script src="js/theme.js"></script>
     <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/auth.css" />
   </head>
-  <body>
+  <body class="auth-page">
     <div class="auth-container">
-      <div class="auth-card">
+      <main class="auth-layout">
+        <aside class="auth-promo" aria-label="About Nextralis">
+          <a class="auth-promo-brand" href="index.html" aria-label="Nextralis home">
+            <span class="auth-brand-mark" aria-hidden="true">N</span>
+            <span>Nextralis</span>
+          </a>
+          <div class="auth-promo-content">
+            <span class="auth-eyebrow"><span aria-hidden="true"></span> Your next chapter starts here</span>
+            <h2>Show up ready for <span>what’s next.</span></h2>
+            <p>Build confidence, sharpen your story, and make every interview count.</p>
+            <ul class="auth-benefits">
+              <li><span aria-hidden="true">✓</span> Practice with realistic AI interviews</li>
+              <li><span aria-hidden="true">✓</span> Get feedback tailored to your goals</li>
+              <li><span aria-hidden="true">✓</span> Track your progress as you improve</li>
+            </ul>
+          </div>
+          <div class="auth-promo-note">
+            <span class="auth-note-icon" aria-hidden="true">✦</span>
+            <p><strong>A little preparation goes a long way.</strong><br />Make your next opportunity your best one.</p>
+          </div>
+          <span class="auth-promo-orb auth-promo-orb-one" aria-hidden="true"></span>
+          <span class="auth-promo-orb auth-promo-orb-two" aria-hidden="true"></span>
+        </aside>
+
+        <section class="auth-card" aria-labelledby="auth-title">
         <div class="auth-header">
-          <a href="index.html"><h1>Nextralis</h1></a>
-          <p>Welcome back! Let's continue your journey</p>
+          <div>
+            <span class="auth-kicker">WELCOME BACK</span>
+            <h1 id="auth-title">Sign in to your account</h1>
+            <p>Pick up where you left off and keep moving forward.</p>
+          </div>
         </div>
 
         <form class="auth-form" id="login-form">
           <!-- Error Message -->
-          <div id="error-message" class="error-message hidden"></div>
+          <div id="error-message" class="error-message hidden" role="alert" aria-live="polite"></div>
 
           <!-- Success Message -->
-          <div id="success-message" class="success-message hidden"></div>
+          <div id="success-message" class="success-message hidden" role="status" aria-live="polite"></div>
 
           <!-- Email -->
           <div class="form-group">
-            <label class="form-label">Email ✉️</label>
+            <label class="form-label" for="email">Email address</label>
             <div class="form-input-wrapper">
               <input
                 type="email"
                 id="email"
                 name="email"
-                placeholder="Enter your email"
+                placeholder="you@example.com"
                 required
                 autocomplete="email"
               />
-              <!-- <span class="form-input-icon">✉️</span> -->
             </div>
           </div>
 
           <!-- Password -->
           <div class="form-group">
-            <label class="form-label">Password 🔐</label>
+            <label class="form-label" for="password">Password</label>
             <div class="form-input-wrapper">
               <input
                 type="password"
@@ -56,7 +82,6 @@
                 required
                 autocomplete="current-password"
               />
-              <!-- <span class="form-input-icon">🔐</span> -->
             </div>
           </div>
 
@@ -70,19 +95,20 @@
           </div>
 
           <!-- Submit Button -->
-          <button type="submit" class="btn btn-primary auth-submit" id="btn-login">Sign In</button>
+          <button type="submit" class="btn btn-primary auth-submit" id="btn-login">Sign in <span aria-hidden="true">→</span></button>
 
           <!-- Auth Links -->
           <div class="auth-links">
-            <p>Don't have an account? <a href="register.html">Sign up here</a></p>
+            <p>New to Nextralis? <a href="register.html">Create an account</a></p>
           </div>
         </form>
-      </div>
+        </section>
+      </main>
     </div>
 
     <footer>
-      <p>&copy; 2026 Created by <a href="http://stavanlabs.is-a.dev" class="stavan-labs" target="_blank">Stavan Labs</a>. All rights reserved.</p>
-       <p><a href="contact.html">Contact Us</a> · <a href="refund-policy.html">Refund Policy</a></p>
+      <p>&copy; 2026 Created by <a href="http://stavanlabs.is-a.dev" class="stavan-labs" target="_blank" rel="noopener noreferrer">Stavan Labs</a>. All rights reserved.</p>
+      <p><a href="contact.html">Contact Us</a> · <a href="refund-policy.html">Refund Policy</a></p>
     </footer>
 
     <!-- Scripts -->
