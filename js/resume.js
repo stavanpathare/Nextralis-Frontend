@@ -544,7 +544,11 @@ class ResumeAnalyzer {
   downloadReport() {
     const jsPDF = window.jspdf?.jsPDF;
     if (!jsPDF || !this.analysisResults) {
-      window.alert('The PDF report is not ready yet. Please try again in a moment.');
+      window.alert(
+        this.analysisResults
+          ? 'The PDF generator could not be loaded. Check your connection and reload the page.'
+          : 'The PDF report is not ready yet. Please try again in a moment.'
+      );
       return;
     }
 
